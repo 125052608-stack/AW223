@@ -1,7 +1,8 @@
 from app import mysql 
+import MySQLdb.cursors
 def selectAll():
-    cursor = mysql.connection.cursor()
-
+    # para enviar json completo
+    cursor = mysql.connection.cursor(MySQLdb.cursors.DictCursor)
     #execute: ejecutar la consulta
     cursor.execute("SELECT * from tb_alumnos WHERE state=1")
     #fechall: obtener los valores
@@ -22,7 +23,7 @@ def insertEstudiante(nombre, carrera):
 # funcion eliminar (softdelete)
 def softDeleteEstudiante(id):
     cursor= mysql.connection.cursor()
-    cursor.execute("UPDATE tb_alumnos SET state =0 WHERE id=%s",(id))
+    cursor.execute("UPDATE tb_alumnos SET state =0 WHERE id=%s",(id,))
     mysql.connection.commit()
     #close: cerrar consulta
     cursor.close()           

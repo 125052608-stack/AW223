@@ -2,6 +2,7 @@ from flask import Flask
 from config import config
 from flask_mysqldb import MySQL
 mysql= MySQL()
+from flask_cors import CORS
 
 def create_app():
     #importacion va dentro de la funcion porque no se reconoce en objeto
@@ -10,6 +11,7 @@ def create_app():
     app.register_blueprint(controladorAlumnoBP)
     app.config.from_object(config)
     mysql.init_app(app)
+    CORS(app)
     return app
 
 if __name__ == '__main__':

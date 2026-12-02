@@ -30,7 +30,7 @@ def guardar():
 def consultatodo():
     try:
         datos = selectAll()
-        return jsonify({"Consultado":datos}),200
+        return jsonify(datos),200
     except Exception as e:
             return jsonify({"Error": str(e)}),500
 #Ruta para actualizar
@@ -46,11 +46,11 @@ def actualizar():
         return jsonify ({"Exception": str(e)}),500
 
 #Ruta para eliminar
-@controladorAlumnoBP.route('/eliminarAlumno', methods=['DELETE'])
-def eliminar():
-    idReq = request.form.get('txtId').strip()
+# se hizo obligatorio un parametro para eliminar int:id
+@controladorAlumnoBP.route('/eliminarAlumno/<int:id>', methods=['PUT'])
+def eliminar(id):
     try:
-        softDeleteEstudiante(idReq)
+        softDeleteEstudiante(id)
         return jsonify({"Eliminado":" Eliminado exitosamente"}),200
     except Exception as e:
         return jsonify({"Error": str(e)}),500

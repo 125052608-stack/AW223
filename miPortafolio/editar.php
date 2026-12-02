@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Editar Mensaje</title>
-    <link rel="stylesheet" href="/estilos.css">
+    <link rel="stylesheet" href="/CSS/estilos.css">
     <!-- FontAwesome para los íconos de la interfaz -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -120,7 +120,7 @@
             font-size: 0.9rem;
             font-family: inherit;
             background-color: #ffffff;
-            transition: border-color 0.2s;
+            transition: border-color 1s;
         }
 
         .form-group input:focus,

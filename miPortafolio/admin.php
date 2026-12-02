@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mensajes Recibidos</title>
-    <link rel="stylesheet" href="/estilos.css">
+    <link rel="stylesheet" href="/CSS/estilos.css">
     <!-- FontAwesome para los íconos de la interfaz -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -20,10 +20,9 @@
         body.admin-body {
             background-color: #f1f5f9;
             font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-            color: #1e293b;
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
+                flex-direction: column;
+
         }
 
         /* Encabezado */
@@ -49,23 +48,24 @@
         /* Barra de navegación */
         .admin-nav-bar {
             background-color: #ffffff;
-            text-align: left;
-            padding: 10px 25px;
             border-bottom: 1px solid #e2e8f0;
+            padding: 10px 0;
         }
 
         .admin-nav-bar a {
             color: #6b21a8;
-            font-size: 1.3rem;
+            font-size: 25px;
             text-decoration: none;
             display: flex;
-            align-items: center;
             transition: color 0.2s, transform 0.2s;
         }
 
         .admin-nav-bar a:hover {
-            color: #581c87;
+            color: #772400;
             transform: scale(1.1);
+        }
+        .admin-nav-bar i {
+            margin:auto;
         }
 
         /* Tarjeta central */
@@ -122,14 +122,17 @@
             color: #334155;
         }
 
-        .admin-table tbody tr:hover td {
-            background-color: #f8fafc;
+        .admin-table tbody {
+            background-color: #d3f5ff;
+
         }
+        
 
         /* Íconos de acción */
         .action-options {
             text-align: center;
             white-space: nowrap;
+
         }
 
         .btn-action {
@@ -183,42 +186,37 @@
                 <table class="admin-table">
                     <thead>
                         <tr>
-                            <th>ID</th>
                             <th>Nombre</th>
                             <th>Correo</th>
                             <th>Mensaje</th>
+                            <th>Fecha</th>
                             <th>Opciones</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>Ana</td>
-                            <td>ana@example.com</td>
-                            <td>Hola, me interesa tu portafolio.</td>
-                            <td class="action-options">
-                                <a href="editar.php?id=1" title="Editar mensaje" class="btn-action edit">
-                                    <i class="fa-regular fa-pen-to-square"></i>
-                                </a>
-                                <a href="#" title="Borrar mensaje" class="btn-action delete">
-                                    <i class="fa-regular fa-trash-can"></i>
-                                </a>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td>José</td>
-                            <td>jose@example.com</td>
-                            <td>Quisiera más información sobre tus proyectos.</td>
-                            <td class="action-options">
-                                <a href="editar.php?id=2" title="Editar mensaje" class="btn-action edit">
-                                    <i class="fa-regular fa-pen-to-square"></i>
-                                </a>
-                                <a href="#" title="Borrar mensaje" class="btn-action delete">
-                                    <i class="fa-regular fa-trash-can"></i>
-                                </a>
-                            </td>
-                        </tr>
+                        <?php
+                        
+                        require 'consulta_mensajes.php';
+                        $rsMensajes = consultaMensajes();
+                        while($arrMensaje = mysqli_fetch_array($rsMensajes)){
+                            echo "<tr>
+                                <td>".$arrMensaje['nombre']."</td>
+                                <td>".$arrMensaje['correo']."</td>
+                                <td>".$arrMensaje['mensaje']."</td>
+                                <td>".$arrMensaje['timeStamps']."</td>
+                                <td class='action-options'>
+                                    <a href='editar.php?id=".$arrMensaje['ID']."' title='Editar mensaje' class='btn-action edit'>
+                                        <i class='fa-regular fa-pen-to-square'></i>
+                                    </a>
+                                    <a href='borrar.php?id=".$arrMensaje['ID']."' title='Borrar mensaje' class='btn-action delete' onclick=\"return confirm('Estas seguro de borrar este mensaje');\">
+                                        <i class='fa-regular fa-trash-can'></i>
+                                    </a>
+                                </td>
+                            </tr>";
+                        }
+                        ?>
+
+
                     </tbody>
                 </table>
             </div>
@@ -230,6 +228,8 @@
         <p>&copy; 2025 Mi Portafolio</p>
         <p>Práctica de Programación Web</p>
     </footer>
+    <script src='codigoJS/AlertUpdate.js'></script>
+    <script src='codigoJS/AlertDelete.js'></script>
 </body>
 </html>
 

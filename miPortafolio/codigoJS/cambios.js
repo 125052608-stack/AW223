@@ -29,12 +29,11 @@ div.appendChild(boton2);
 div.appendChild(boton3);
 seccion_habilidades.appendChild(div);
 
-/* Validación de formulario */
-const formulario = document.querySelector("form");
+/* const formulario = document.querySelector("form");
 const nombre = document.querySelector("#nombre");
 const email = document.querySelector("#email");
-
-formulario.addEventListener("submit",(evento)=>{
+ */
+/* formulario.addEventListener("submit",(evento)=>{
     evento.preventDefault();
     if(nombre.value.trim() === ""){
         alert("Ingresa un nombre");
@@ -45,4 +44,4 @@ formulario.addEventListener("submit",(evento)=>{
         return;
     }
     alert("Los datos se enviaron correctamente");
-})
+}) */

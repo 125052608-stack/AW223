@@ -1,0 +1,57 @@
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgb(2, 2, 99);
+    background-color: antiquewhite;
+    flex-direction: column;
+}
+h1{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: xx-large;
+    text-align: center;
+    font-style: oblique;
+}
+.registro {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    color: rgb(86, 5, 84);
+    margin-bottom: 20px;
+    
+}
+.registro input {
+    display: block;
+    width: 250px;
+    padding: 6px;
+    margin: 5px 0 12px 0;
+}
+table {
+    margin-right: 400px;
+    border-collapse: collapse;
+    background-color: white;
+}
+th, td {
+    border: 1px solid #ccc; /* Dibuja las líneas de la tabla */
+    padding: 8px 12px;
+}
+th {
+    background-color: rgb(2, 2, 99);
+    color: white;
+}
+.boton{
+    background-color: rgb(213, 111, 111);
+    border-radius: 5px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-style: normal;
+    color:azure;
+    text-decoration: none;
+}
+.boton:hover {
+    background-color: white;
+    color:rgb(213, 111, 111);
+}
+p{
+    margin-left: 400px;
+    display:inline;
+}
